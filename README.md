@@ -1,5 +1,10 @@
-MessageBird's REST API for Go
-=============================
+MessageBird REST API for Go (legacy)
+=====================================
+
+> **Starting a new project?** Use [`bird-sdk-go`](https://pkg.go.dev/github.com/messagebird/bird-sdk-go), Bird's official Go SDK for email, SMS and WhatsApp: `go get github.com/messagebird/bird-sdk-go` · [Quickstart](https://bird.com/docs/get-started/quickstarts/go/email) · [Docs](https://bird.com/docs/sdks/go)
+>
+> **Already using MessageBird?** This package keeps working with the MessageBird REST API (`rest.messagebird.com`) and your existing access keys. Keys don't carry over: Bird API keys (`bk_…`, `bm_…`) work only with `bird-sdk-go`.
+
 This repository contains the open source Go client for MessageBird's REST API. Documentation can be found at: https://developers.messagebird.com.
 
 [![Build Status](https://travis-ci.org/messagebird/go-rest-api.svg?branch=master)](https://travis-ci.org/messagebird/go-rest-api) [![PkgGoDev](https://pkg.go.dev/badge/github.com/messagebird/go-rest-api/v9)](https://pkg.go.dev/github.com/messagebird/go-rest-api/v9)
