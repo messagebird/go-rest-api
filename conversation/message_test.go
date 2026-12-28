@@ -26,6 +26,7 @@ func TestSendMessage(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, "2e15efafec384e1c82e9842075e87beb", message.ID)
 	assert.Equal(t, MessageStatusAccepted, message.Status)
+	assert.Nil(t, message.Error)
 
 	mbtest.AssertEndpointCalled(t, http.MethodPost, "/v1/send")
 }
@@ -122,4 +123,20 @@ func TestReadMessage(t *testing.T) {
 	assert.Equal(t, MessageStatusFailed, message.Status)
 
 	mbtest.AssertEndpointCalled(t, http.MethodGet, "/v1/messages/mesid")
+}
+
+func TestReadRejectedMessage(t *testing.T) {
+	mbtest.WillReturn([]byte(`{
+		"id": "mesid",
+		"status": "rejected",
+		"error": {"code": 132001, "description": "template name (TEST) does not exist in en_GB"}
+	}`), http.StatusOK)
+	message, err := ReadMessage(mbtest.Client(t), "mesid")
+	if assert.NoError(t, err) {
+		assert.Equal(t, MessageStatusRejected, message.Status)
+		assert.Equal(t, &messagebird.Error{
+			Code:        132001,
+			Description: "template name (TEST) does not exist in en_GB",
+		}, message.Error)
+	}
 }

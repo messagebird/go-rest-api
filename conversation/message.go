@@ -90,6 +90,7 @@ type Message struct {
 	From            string
 	Direction       MessageDirection
 	Status          MessageStatus
+	Error           *messagebird.Error `json:"error,omitempty"`
 	Type            MessageType
 	Content         *MessageContent
 	CreatedDatetime *time.Time
